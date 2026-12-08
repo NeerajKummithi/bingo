@@ -1,0 +1,426 @@
+
+/* ==============================
+   GLOBAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: #070708;
+    color: #F4F5F7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.game-container {
+    width: 100%;
+    max-width: 1050px;
+    background: #111216;
+    border: 1px solid #292D35;
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.game-header {
+    margin-bottom: 35px;
+}
+
+.game-header h1 {
+    font-size: 48px;
+    letter-spacing: 8px;
+    color: #D4A853;
+    margin-bottom: 8px;
+}
+
+.game-header p {
+    color: #B1BDCD;
+    font-size: 15px;
+}
+
+/* ==============================
+   MENU SECTIONS
+============================== */
+
+.menu-section {
+    max-width: 480px;
+    margin: auto;
+    padding: 25px 10px;
+}
+
+.menu-section h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #F4F5F7;
+}
+
+.menu-section p {
+    color: #B1BDCD;
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 14px 22px;
+    transition: 0.25s ease;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.menu-buttons button {
+    width: 100%;
+    padding: 19px;
+    font-size: 17px;
+}
+
+#computer-mode-btn,
+#create-room-btn,
+#guest-continue-btn,
+#join-room-btn {
+    background: #D4A853;
+    color: #070708;
+}
+
+#multiplayer-mode-btn,
+#back-to-menu-btn,
+#back-to-guest-btn,
+#leave-room-btn,
+#game-menu-btn {
+    background: #7788A0;
+    color: #070708;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ==============================
+   INPUT FIELDS
+============================== */
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 16px;
+    border: 1px solid #7788A0;
+    border-radius: 10px;
+    background: #1B1E25;
+    color: #F4F5F7;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+input::placeholder {
+    color: #8C96A5;
+}
+
+input:focus {
+    border-color: #D4A853;
+    box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.12);
+}
+
+#username-input {
+    margin-bottom: 18px;
+}
+
+#room-code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+/* ==============================
+   JOIN ROOM
+============================== */
+
+.join-room-area {
+    margin-top: 25px;
+    padding: 20px;
+    background: #191C23;
+    border: 1px solid #303642;
+    border-radius: 14px;
+}
+
+.join-room-area button {
+    width: 100%;
+}
+
+/* ==============================
+   LOBBY
+============================== */
+
+#display-room-code {
+    font-size: 42px;
+    letter-spacing: 8px;
+    color: #D4A853;
+    margin: 20px 0;
+}
+
+#copy-room-code-btn {
+    background: #7788A0;
+    color: #070708;
+    margin-bottom: 25px;
+}
+
+#lobby-status {
+    margin-top: 15px;
+}
+
+#lobby-players {
+    background: #191C23;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+    color: #B1BDCD;
+}
+
+/* ==============================
+   GAME INFORMATION
+============================== */
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.player-info,
+.turn-info {
+    background: #191C23;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 18px;
+    flex: 1;
+}
+
+.player-info h2,
+.turn-info h2 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.player-info p,
+.turn-info p {
+    color: #B1BDCD;
+    font-size: 14px;
+}
+
+/* ==============================
+   BINGO BOARDS
+============================== */
+
+.boards-container {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 30px 0;
+}
+
+.board-section {
+    flex: 1;
+    max-width: 350px;
+}
+
+.board-section h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #B1BDCD;
+}
+
+.bingo-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 12px;
+    background: #191C23;
+    border: 1px solid #303642;
+    border-radius: 14px;
+}
+
+.bingo-board div,
+.bingo-board button {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #7788A0;
+    color: #070708;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 0;
+}
+
+.bingo-board button:hover {
+    background: #B1BDCD;
+}
+
+.bingo-board .selected {
+    background: #D4A853;
+    color: #070708;
+    cursor: default;
+}
+
+/* ==============================
+   BINGO LETTERS
+============================== */
+
+.bingo-letters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.bingo-letters span {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #303642;
+    color: #B1BDCD;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.bingo-letters span.active {
+    background: #D4A853;
+    color: #070708;
+}
+
+/* ==============================
+   GAME CONTROLS
+============================== */
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+#new-game {
+    background: #D4A853;
+    color: #070708;
+}
+
+#app-message {
+    color: #D4A853;
+    margin-top: 18px;
+    min-height: 20px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .game-container {
+        padding: 22px 14px;
+        margin-top: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 38px;
+    }
+
+    .game-info {
+        gap: 8px;
+    }
+
+    .player-info,
+    .turn-info {
+        padding: 12px 5px;
+    }
+
+    .player-info h2,
+    .turn-info h2 {
+        font-size: 13px;
+    }
+
+    .player-info p,
+    .turn-info p {
+        font-size: 11px;
+    }
+
+    .boards-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .board-section {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .bingo-board {
+        gap: 6px;
+        padding: 9px;
+    }
+
+    .bingo-board div,
+    .bingo-board button {
+        font-size: 15px;
+    }
+
+    #display-room-code {
+        font-size: 32px;
+    }
+
+    .game-controls button {
+        flex: 1;
+    }
+}

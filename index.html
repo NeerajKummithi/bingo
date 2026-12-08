@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINGO - Play Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header class="game-header">
+            <h1>BINGO</h1>
+            <p>Choose your game mode</p>
+        </header>
+
+        <!-- MAIN MENU -->
+        <section id="main-menu" class="menu-section">
+
+            <div class="menu-buttons">
+                <button id="computer-mode-btn">
+                    Play vs Computer
+                </button>
+
+                <button id="multiplayer-mode-btn">
+                    Online Multiplayer
+                </button>
+            </div>
+
+        </section>
+
+        <!-- GUEST LOGIN -->
+        <section id="guest-section" class="menu-section" hidden>
+
+            <h2>Enter Your Username</h2>
+
+            <input
+                type="text"
+                id="username-input"
+                placeholder="Enter username"
+                maxlength="15"
+                autocomplete="nickname"
+            >
+
+            <button id="guest-continue-btn">
+                Continue
+            </button>
+
+            <button id="back-to-menu-btn">
+                Back
+            </button>
+
+        </section>
+
+        <!-- MULTIPLAYER ROOM MENU -->
+        <section id="room-section" class="menu-section" hidden>
+
+            <h2>Online Multiplayer</h2>
+
+            <p id="welcome-player"></p>
+
+            <button id="create-room-btn">
+                Create Room
+            </button>
+
+            <div class="join-room-area">
+                <input
+                    type="text"
+                    id="room-code-input"
+                    placeholder="Enter 6-character room code"
+                    maxlength="6"
+                    autocomplete="off"
+                >
+
+                <button id="join-room-btn">
+                    Join Room
+                </button>
+            </div>
+
+            <button id="back-to-guest-btn">
+                Back
+            </button>
+
+        </section>
+
+        <!-- WAITING LOBBY -->
+        <section id="lobby-section" class="menu-section" hidden>
+
+            <h2>Game Lobby</h2>
+
+            <p>Share this code with your friend:</p>
+
+            <h1 id="display-room-code">------</h1>
+
+            <button id="copy-room-code-btn">
+                Copy Room Code
+            </button>
+
+            <p id="lobby-status">
+                Waiting for another player...
+            </p>
+
+            <div id="lobby-players"></div>
+
+            <button id="leave-room-btn">
+                Leave Room
+            </button>
+
+        </section>
+
+        <!-- GAME AREA -->
+        <section id="game-section" hidden>
+
+            <div class="game-info">
+
+                <div class="player-info">
+                    <h2 id="player-name">You</h2>
+                    <p id="player-score">Bingo: 0</p>
+                </div>
+
+                <div class="turn-info">
+                    <h2 id="turn-message">Your Turn</h2>
+                    <p id="game-status">Select a number</p>
+                </div>
+
+                <div class="player-info">
+                    <h2 id="opponent-name">Computer</h2>
+                    <p id="computer-score">Bingo: 0</p>
+                </div>
+
+            </div>
+
+            <main class="boards-container">
+
+                <section class="board-section">
+                    <h2 id="your-board-heading">Your Board</h2>
+                    <div class="bingo-board" id="player-board"></div>
+                </section>
+
+                <section class="board-section">
+                    <h2 id="opponent-board-heading">Computer Board</h2>
+                    <div class="bingo-board" id="computer-board"></div>
+                </section>
+
+            </main>
+
+            <div class="bingo-letters" id="player-bingo">
+                <span>B</span>
+                <span>I</span>
+                <span>N</span>
+                <span>G</span>
+                <span>O</span>
+            </div>
+
+            <div class="game-controls">
+                <button id="new-game">New Game</button>
+                <button id="game-menu-btn">Main Menu</button>
+            </div>
+
+        </section>
+
+        <!-- MESSAGE AREA -->
+        <p id="app-message" role="status" aria-live="polite"></p>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
