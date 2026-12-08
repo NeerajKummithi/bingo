@@ -588,6 +588,9 @@ function subscribeToRoom() {
 
 function startMultiplayerDisplay() {
 
+    computerBoard.style.display = "none";
+opponentBoardHeading.style.display = "none";
+
     showScreen(gameSection);
 
     playerName.textContent = currentUsername;
@@ -1069,7 +1072,8 @@ function endGame(message) {
 // ============================================
 
 function startGame() {
-
+computerBoard.style.display = "none";
+opponentBoardHeading.style.display = "none";
     clearTimeout(computerTimer);
 
     selectedNumbers.clear();
