@@ -83,6 +83,7 @@ let currentPlayerId = null;
 
 let opponentPlayer = null;
 let roomSubscription = null;
+let roomRefreshTimer = null;
 
 let multiplayerRoom = null;
 let multiplayerPlayers = [];
@@ -407,9 +408,7 @@ async function openRoom() {
             .eq("user_id", currentUserId)
             .single();
 
-    if (playerError) {
-        throw playerError;
-    }
+    if (playerError) throw playerError;
 
     currentPlayerId = player.id;
 
@@ -420,18 +419,23 @@ async function openRoom() {
             .eq("id", currentRoomId)
             .single();
 
-    if (roomError) {
-        throw roomError;
-    }
+    if (roomError) throw roomError;
 
     currentRoomCode = room.room_code;
-
     displayRoomCode.textContent = currentRoomCode;
 
-    await refreshRoom();
-
+    // Subscribe before refreshing
     subscribeToRoom();
 
+    // Get the latest room information
+    await refreshRoom();
+
+    // Automatic backup refresh every 2 seconds
+    clearInterval(roomRefreshTimer);
+
+    roomRefreshTimer = setInterval(() => {
+        refreshRoom();
+    }, 2000);
 }
 
 
@@ -1141,6 +1145,8 @@ copyRoomCodeBtn.addEventListener("click", async () => {
 // ============================================
 
 async function leaveRoom() {
+    clearInterval(roomRefreshTimer);
+roomRefreshTimer = null;
 
     if (roomSubscription) {
 

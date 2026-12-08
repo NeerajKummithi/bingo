@@ -424,3 +424,7 @@ input:focus {
         flex: 1;
     }
 }
+
+.bingo-letters span.completed {
+    color: #D4A853;
+}
