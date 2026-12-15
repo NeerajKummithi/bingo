@@ -769,6 +769,36 @@ async function restartMultiplayerGame() {
 }
 
 
+async function multiplayerSelectNumber(number) {
+
+    if (gameOver || !multiplayerRoom) return;
+
+    if (multiplayerRoom.status !== "playing") return;
+
+    if (multiplayerRoom.current_turn !== currentPlayerId) {
+        gameStatus.textContent = "Wait for your turn!";
+        return;
+    }
+
+    try {
+        const { error } = await supabaseClient.rpc(
+            "select_bingo_number",
+            {
+                p_room_id: currentRoomId,
+                p_number: number
+            }
+        );
+
+        if (error) throw error;
+
+        await refreshRoom();
+
+    } catch (error) {
+        console.error("Number selection error:", error);
+        gameStatus.textContent = error.message;
+    }
+}
+
 
 // ============================================
 // 20. MULTIPLAYER BINGO LETTERS
