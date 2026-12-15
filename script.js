@@ -67,6 +67,7 @@ const opponentBoardHeading = document.getElementById("opponent-board-heading");
 
 const appMessage = document.getElementById("app-message");
 
+const opponentBoardSection = document.getElementById("opponent-board-section");
 
 // ============================================
 // 3. APPLICATION STATE
@@ -186,6 +187,8 @@ computerModeBtn.addEventListener("click", () => {
 
     yourBoardHeading.textContent = "Your Board";
     opponentBoardHeading.textContent = "Computer Board";
+
+    opponentBoardSection.hidden = true;
 });
 
 multiplayerModeBtn.addEventListener("click", () => {
@@ -599,6 +602,8 @@ function startMultiplayerDisplay() {
 
     opponentBoardHeading.textContent =
         opponentPlayer ? opponentPlayer.username + "'s Board" : "Opponent Board";
+
+        opponentBoardSection.hidden = true;
 }
 
 
@@ -1138,7 +1143,6 @@ copyRoomCodeBtn.addEventListener("click", async () => {
             "Copy failed. Please copy the code manually.";
     }
 });
-
 
 // ============================================
 // 31. LEAVE ROOM

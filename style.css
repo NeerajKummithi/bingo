@@ -428,3 +428,7 @@ input:focus {
 .bingo-letters span.completed {
     color: #D4A853;
 }
+
+#opponent-board-section[hidden] {
+    display: none !important;
+}
