@@ -417,3 +417,86 @@ input:focus {
 #opponent-board-section[hidden] {
     display: none !important;
 }
+
+/* ==============================
+   MOBILE MENU IMPROVEMENTS
+============================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .game-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+        margin: 12px auto;
+        border-radius: 18px;
+    }
+
+    .game-header {
+        margin-bottom: 18px;
+    }
+
+    .game-header h1 {
+        font-size: 40px;
+        letter-spacing: 6px;
+    }
+
+    .game-header p {
+        font-size: 13px;
+    }
+
+    .menu-section {
+        width: 100%;
+        padding: 12px 5px;
+    }
+
+    .menu-section h2 {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .menu-buttons {
+        gap: 13px;
+    }
+
+    .menu-buttons button {
+        padding: 15px 12px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .game-info {
+        margin-bottom: 18px;
+    }
+
+    .boards-container {
+        gap: 18px;
+        margin: 20px 0;
+    }
+
+    .bingo-board {
+        width: 100%;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .bingo-board div,
+    .bingo-board button {
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    .game-controls {
+        gap: 10px;
+    }
+
+    .game-controls button {
+        min-height: 46px;
+        padding: 12px;
+    }
+}
