@@ -736,52 +736,38 @@ function renderMultiplayerBoard(
 // 19. SELECT NUMBER IN MULTIPLAYER
 // ============================================
 
-async function multiplayerSelectNumber(number) {
-
-    if (gameOver || !multiplayerRoom) return;
-
-    if (multiplayerRoom.current_turn !== currentPlayerId) {
+async function restartMultiplayerGame() {
+    if (!currentRoomId) {
+        gameStatus.textContent = "Room not found.";
         return;
     }
 
-    if (
-        (multiplayerRoom.selected_numbers || []).includes(number)
-    ) {
-
-        gameStatus.textContent =
-            "This number has already been selected.";
-
-        return;
-    }
-
-    gameStatus.textContent = "Submitting your move...";
+    newGameButton.disabled = true;
+    gameStatus.textContent = "Restarting game...";
 
     try {
-
-        const { error } = await supabaseClient.rpc(
-            "select_bingo_number",
+        const { data, error } = await supabaseClient.rpc(
+            "restart_bingo_game",
             {
-                p_room_id: currentRoomId,
-                p_number: number
+                p_room_id: currentRoomId
             }
         );
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
+        gameStatus.textContent = "New game started!";
+
+        // Refresh both players' game displays.
         await refreshRoom();
 
     } catch (error) {
-
-        console.error(error);
-
-        gameStatus.textContent =
-            "Move failed: " + error.message;
-
-        await refreshRoom();
+        console.error("Restart error:", error);
+        gameStatus.textContent = error.message;
+    } finally {
+        newGameButton.disabled = false;
     }
 }
+
 
 
 // ============================================
@@ -1111,19 +1097,17 @@ function startGame() {
 // 29. NEW GAME BUTTON
 // ============================================
 
-newGameButton.addEventListener("click", () => {
+newGameButton.addEventListener("click", async () => {
 
     if (currentMode === "computer") {
-
         startGame();
+        return;
+    }
 
-    } else {
-
-        gameStatus.textContent =
-            "Online games cannot be restarted from here.";
+    if (currentMode === "multiplayer") {
+        await restartMultiplayerGame();
     }
 });
-
 
 // ============================================
 // 30. COPY ROOM CODE
